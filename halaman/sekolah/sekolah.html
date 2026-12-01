@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <!-- HALAMAN SEKOLAH — CSS: sekolah.css · JS: sekolah.js -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sekolah — PyroAlert Karhutla '26</title>
+  <meta name="description" content="Status sekolah otomatis berdasarkan ISPU: Normal, Waspada, Hybrid, Daring Darurat — dengan persetujuan Kepala Sekolah.">
+  <meta name="theme-color" content="#18181b">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../gambar/ikon-aplikasi.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../umum/css/warna.css">
+  <link rel="stylesheet" href="../../umum/css/dasar.css">
+  <link rel="stylesheet" href="../../umum/css/komponen.css">
+  <link rel="stylesheet" href="../../umum/css/navigasi.css">
+  <link rel="stylesheet" href="sekolah.css">
+</head>
+<body data-root="../../">
+  <!-- ═══════════ Navigasi pil mengambang ═══════════ -->
+  <div class="floating-nav-wrap">
+    <nav class="floating-nav" aria-label="Navigasi utama">
+      <a href="../../index.html" class="nav-brand">
+        <span class="brand-mark"><i data-icon="flame" data-size="12"></i></span>
+        <span class="brand-text"><b>Pyro<span>Alert</span></b><small>Karhutla '26</small></span>
+      </a>
+      <div class="nav-divider"></div>
+      <a data-tab="udara" href="../udara/udara.html" class="nav-tab"><i data-icon="wind" data-size="13"></i><span>Udara</span></a>
+      <a data-tab="sekolah" href="../sekolah/sekolah.html" class="nav-tab active" aria-current="page"><i data-icon="school" data-size="13"></i><span>Sekolah</span></a>
+      <a data-tab="titik-api" href="../titik-api/titik-api.html" class="nav-tab"><i data-icon="flame" data-size="13"></i><span>Titik Api</span></a>
+      <a data-tab="posko" href="../posko/posko.html" class="nav-tab"><i data-icon="tent" data-size="13"></i><span>Posko</span></a>
+      <div class="nav-divider"></div>
+      <button class="nav-settings" data-open-settings aria-label="Pengaturan"><i data-icon="settings" data-size="14"></i></button>
+    </nav>
+  </div>
+
+  <!-- ═══════════ Strip kota ═══════════ -->
+  <div class="city-strip"><div class="city-strip-inner" id="city-strip"><div class="city-row"><div class="skeleton" style="height:2.25rem;width:9rem"></div></div></div></div>
+  <div id="mode-banner"></div>
+
+  <main class="tab-main">
+    <div class="page-pad">
+      <div id="sekolah-state" aria-live="polite"></div>
+      <div id="sekolah-main" class="layout-3-2">
+        <!-- ════════ KOLOM KIRI ════════ -->
+        <div class="stack">
+          <section id="tomorrow-strip"></section>
+          <section id="role-switch"></section>
+          <section id="school-list"></section>
+          <section id="admin-panel"></section>
+        </div>
+        <!-- ════════ KOLOM KANAN ════════ -->
+        <div class="stack">
+          <section id="simulation"></section>
+          <section id="rule-card"></section>
+          <section class="pa-card" id="audit-log"></section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ═══════════ Navigasi bawah (mobile) ═══════════ -->
+  <nav class="bottom-nav" aria-label="Navigasi tab">
+    <a data-tab="udara" href="../udara/udara.html"><i data-icon="wind" data-size="20" data-stroke="1.8"></i><span>Udara</span></a>
+    <a data-tab="sekolah" href="../sekolah/sekolah.html" class="active"><i data-icon="school" data-size="20" data-stroke="2.5"></i><span>Sekolah</span></a>
+    <a data-tab="titik-api" href="../titik-api/titik-api.html"><i data-icon="flame" data-size="20" data-stroke="1.8"></i><span>Titik Api</span></a>
+    <a data-tab="posko" href="../posko/posko.html"><i data-icon="tent" data-size="20" data-stroke="1.8"></i><span>Posko</span></a>
+  </nav>
+
+  <!-- ① Pengaturan & data statis -->
+  <script src="../../pengaturan/pengaturan.js"></script>
+  <script src="../../pengaturan/ambang-batas.js"></script>
+  <script src="../../data/kota.js"></script>
+  <script src="../../data/sekolah.js"></script>
+  <script src="../../data/fasilitas-kesehatan.js"></script>
+  <script src="../../data/contoh-titik-api.js"></script>
+  <!-- ② Logika (rumus & aturan) -->
+  <script src="../../logika/jarak-dan-arah.js"></script>
+  <script src="../../logika/ispu.js"></script>
+  <script src="../../logika/status-sekolah.js"></script>
+  <script src="../../logika/simulasi-asap.js"></script>
+  <script src="../../logika/titik-api.js"></script>
+  <script src="../../logika/saran-dan-pengumuman.js"></script>
+  <script src="../../logika/hash-sha256.js"></script>
+  <script src="../../logika/bukti-foto.js"></script>
+  <script src="../../logika/log-audit.js"></script>
+  <script src="../../logika/kota-dan-waktu.js"></script>
+  <!-- ③ API (ambil data dari internet) -->
+  <script src="../../api/koneksi-dan-cache.js"></script>
+  <script src="../../api/open-meteo-udara.js"></script>
+  <script src="../../api/open-meteo-cuaca.js"></script>
+  <script src="../../api/open-meteo-riwayat.js"></script>
+  <script src="../../api/nasa-firms-titik-api.js"></script>
+  <script src="../../api/openstreetmap-fasilitas.js"></script>
+  <script src="../../api/supabase-laporan-stok.js"></script>
+  <!-- ④ Tampilan umum -->
+  <script src="../../umum/js/ikon.js"></script>
+  <script src="../../umum/js/komponen.js"></script>
+  <script src="../../umum/js/navigasi.js"></script>
+  <script src="../../umum/js/perintah-konsol.js"></script>
+  <!-- ⑤ Khusus halaman ini -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="sekolah.js"></script>
+</body>
+</html>

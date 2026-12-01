@@ -1,0 +1,120 @@
+/* ============================================================
+ * UMUM — DASAR: token desain, font, utilitas, animasi
+ * Bootstrap 5 menyediakan reboot, grid, & utilitas flex/spacing.
+ * File ini berisi token desain, utilitas tambahan, dan komponen.
+ * ============================================================ */
+
+/* 📍 UBAH DI SINI: warna ISPU, kelengkungan kartu, & font utama */
+:root {
+  --ispu-baik: #16a34a;
+  --ispu-sedang: #2563eb;
+  --ispu-tidak-sehat: #f59e0b;
+  --ispu-sangat-tidak-sehat: #dc2626;
+  --ispu-berbahaya: #111827;
+  --radius-card: 1.5rem;
+  --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bs-body-font-family: var(--font);
+  --bs-body-color: #0f172a;
+  --bs-body-bg: #ffffff;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #fff;
+  color: #0f172a;
+  min-height: 100dvh;
+}
+button { font-family: inherit; }
+a { text-decoration: none; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+svg.lucide { flex-shrink: 0; vertical-align: middle; }
+
+/* ─────────────── Utilitas tipografi ─────────────── */
+.tx-8 { font-size: 8px; } .tx-9 { font-size: 9px; } .tx-10 { font-size: 10px; } .tx-11 { font-size: 11px; }
+.tx-xs { font-size: .75rem; line-height: 1rem; }
+.tx-sm { font-size: .875rem; line-height: 1.25rem; }
+.tx-base { font-size: 1rem; line-height: 1.5rem; }
+.tx-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.tx-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.tx-2xl { font-size: 1.5rem; line-height: 2rem; }
+.tx-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.tx-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.tx-5xl { font-size: 3rem; line-height: 1; }
+.fw-light { font-weight: 300 !important; }
+.fw-black { font-weight: 900 !important; }
+.tabular { font-variant-numeric: tabular-nums; }
+.upper-wide { text-transform: uppercase; letter-spacing: .025em; }
+.upper-widest { text-transform: uppercase; letter-spacing: .1em; }
+.lh-none { line-height: 1 !important; }
+.lh-tight { line-height: 1.25 !important; }
+.lh-snug { line-height: 1.375 !important; }
+.lh-relaxed { line-height: 1.625 !important; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.break-all { word-break: break-all; }
+.min-w-0 { min-width: 0; }
+.cap-first::first-letter { text-transform: uppercase; }
+.capitalize { text-transform: capitalize; }
+
+/* ─────────────── Utilitas tata letak ─────────────── */
+.gap-xs { gap: .375rem !important; }
+.gap-sm { gap: .5rem !important; }
+.gap-10 { gap: .625rem !important; }
+.gap-md { gap: .75rem !important; }
+.gap-lg { gap: 1rem !important; }
+.gap-xl { gap: 1.25rem !important; }
+.gap-px { gap: 1px !important; }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.stack-sm { display: flex; flex-direction: column; gap: .5rem; }
+.stack-md { display: flex; flex-direction: column; gap: .75rem; }
+.flex-1 { flex: 1 1 0%; min-width: 0; }
+.r-lg { border-radius: .5rem !important; } .r-xl { border-radius: .75rem !important; }
+.r-2xl { border-radius: 1rem !important; } .r-3xl { border-radius: 1.5rem !important; }
+.r-full { border-radius: 9999px !important; }
+.sh-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / .05); }
+.sh-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1); }
+.sh-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1); }
+.sh-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1); }
+.bd { border: 1px solid var(--slate-100); }
+.bd-2 { border: 2px solid var(--slate-100); }
+.bd-t { border-top: 1px solid var(--slate-100); }
+.scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.container-app { max-width: 64rem; margin: 0 auto; }
+.layout-3-2, .layout-2-3 { display: flex; flex-direction: column; gap: 1rem; }
+@media (min-width: 992px) {
+  .layout-3-2 { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; align-items: start; }
+  .layout-2-3 { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem; align-items: start; }
+}
+.hover-lift { transition: transform .2s, box-shadow .2s; }
+.hover-lift:hover { transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1); }
+.dot { width: .5rem; height: .5rem; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.sq { width: .625rem; height: .625rem; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+
+/* ─────────────── Animasi ─────────────── */
+@keyframes pa-pulse { 50% { opacity: .5; } }
+@keyframes pa-bounce {
+  0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(.8, 0, 1, 1); }
+  50% { transform: none; animation-timing-function: cubic-bezier(0, 0, .2, 1); }
+}
+@keyframes pa-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pa-slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes pa-pop-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes pa-shimmer { 100% { transform: translateX(100%); } }
+@keyframes pa-draw { to { stroke-dashoffset: 0; } }
+@keyframes pa-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-pulse { animation: pa-pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+.animate-bounce { animation: pa-bounce 1s infinite; }
+.animate-rise > * { animation: pa-rise .45s ease-out both; }
+.animate-rise > *:nth-child(2) { animation-delay: .04s; } .animate-rise > *:nth-child(3) { animation-delay: .08s; }
+.animate-rise > *:nth-child(4) { animation-delay: .12s; } .animate-rise > *:nth-child(5) { animation-delay: .16s; }
+.animate-rise > *:nth-child(6) { animation-delay: .2s; } .animate-rise > *:nth-child(n+7) { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -2,7 +2,7 @@
   "name": "PyroAlert Karhutla '26",
   "short_name": "PyroAlert",
   "description": "Pantau kualitas udara dan status sekolah akibat karhutla.",
-  "start_url": "udara.html",
+  "start_url": "halaman/udara/udara.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fafafa",
@@ -10,7 +10,7 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "assets/icons/icon-192.svg",
+      "src": "gambar/ikon-aplikasi.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

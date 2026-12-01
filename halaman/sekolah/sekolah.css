@@ -1,0 +1,19 @@
+/* ============================================================
+ * HALAMAN SEKOLAH — gaya khusus halaman ini
+ * ============================================================ */
+
+/* ─────────────── Tab Sekolah ─────────────── */
+.tomorrow-strip { border-radius: 1.5rem; background: linear-gradient(to right, var(--blue-50), var(--sky-50)); border: 1px solid var(--blue-200); padding: 1rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+.level-tab { flex-shrink: 0; padding: .25rem .75rem; border-radius: 9999px; font-size: .75rem; font-weight: 600; transition: all .15s; border: 0; background: var(--slate-100); color: var(--slate-500); }
+.level-tab:hover { background: var(--slate-200); }
+.level-tab.active { background: var(--slate-900); color: #fff; }
+.school-card { display: flex; flex-direction: column; gap: .625rem; transition: all .2s; }
+.school-card.urgent { border-color: var(--red-200); background: rgb(254 242 242 / .4); }
+.school-card.warn { border-color: var(--amber-200); background: rgb(255 251 235 / .3); }
+.decision-btn { padding: .5rem 1rem; border-radius: 1rem; font-size: .875rem; font-weight: 600; border: 0; transition: all .15s; background: var(--slate-100); color: var(--slate-600); }
+.decision-btn:hover { background: var(--slate-200); }
+.decision-btn.active { color: #fff; box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1); }
+.audit-entry { font-size: .75rem; background: var(--slate-50); border-radius: 1rem; padding: .625rem .75rem; }
+.admin-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.admin-panel { animation: pa-pop-in .25s ease-out; width: 100%; }
+.role-on { display: inline-flex; align-items: center; gap: .5rem; font-size: .875rem; color: var(--emerald-700); background: var(--emerald-50); padding: .5rem 1rem; border-radius: 1rem; border: 1px solid var(--emerald-200); align-self: flex-start; }
