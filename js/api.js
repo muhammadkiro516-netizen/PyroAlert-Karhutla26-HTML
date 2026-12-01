@@ -244,7 +244,7 @@
   async function fetchFirms(key) {
     const [w, s, e, n] = PA.INDONESIA_BBOX;
     const results = await Promise.allSettled(PA.FIRMS_SOURCES.map(async (source) => {
-      const text = await fetchText(`https://firms.modaps.eosdis.nasa.gov/api/area/csv/${key}/${source}/${w},${s},${e},${n}/2`);
+      const text = await fetchText(`https://firms.modaps.eosdis.nasa.gov/api/area/csv/${key}/${source}/${w},${s},${e},${n}/2`, 25000);
       return parseCsv(text).map((r) => PA.normalizeRow(r, source)).filter(Boolean);
     }));
     const ok = results.filter((r) => r.status === "fulfilled");
