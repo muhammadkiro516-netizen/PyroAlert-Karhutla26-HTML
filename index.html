@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PyroAlert Karhutla '26 — Sistem Peringatan Kebakaran Hutan Real-Time</title>
+  <meta name="description" content="Data satelit NASA FIRMS + kualitas udara ISPU + cuaca untuk keputusan status sekolah. Gratis, real-time, kota-kota rawan karhutla di Kalimantan & Sumatera.">
+  <meta name="theme-color" content="#18181b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon-192.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/palette.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing">
+
+  <!-- ══ NAVIGASI PIL ══ -->
+  <div class="l-nav">
+    <a href="index.html" class="l-brand">
+      <span class="mark"><i data-icon="flame" data-size="13"></i></span>
+      <span class="d-flex flex-column lh-none">
+        <span class="fw-black tc-slate-900 tx-sm">Pyro<span class="tc-orange-500">Alert</span></span>
+        <span class="tx-8 fw-bold tc-slate-400 upper-widest">Karhutla '26</span>
+      </span>
+    </a>
+    <a href="udara.html" class="l-cta-sm">Buka App <i data-icon="chevron-right" data-size="14"></i></a>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <canvas id="fire-scene" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="content" id="hero-content">
+      <div class="live-pill animate-pulse"><span class="dot bgc-red-400"></span>Satelit NASA aktif — data diperbarui setiap 15 menit</div>
+      <h1>Pyro<span class="tc-orange-400">Alert</span><br><span class="sub">Karhutla '26</span></h1>
+      <p class="tx-lg mb-3 lh-relaxed" style="color:rgb(255 255 255 / .85)">Sistem peringatan kebakaran hutan real-time.<br class="d-none d-md-block"> Satelit NASA · Udara Copernicus · Referensi BMKG</p>
+      <p class="tx-sm mb-5 mx-auto" style="color:rgb(255 255 255 / .5);max-width:36rem">Untuk orang tua, kepala sekolah, petugas posko, dan warga terdampak asap di Kalimantan &amp; Sumatera.</p>
+      <div class="d-flex align-items-center justify-content-center gap-md mb-4 flex-wrap">
+        <span class="tx-xs upper-widest fw-bold" style="color:rgb(255 255 255 / .3)">Data by</span>
+        <div class="d-flex align-items-center gap-md">
+          <div class="glass-logo"><img src="assets/logo-nasa.png" alt="NASA" width="52" height="20"></div>
+          <div class="glass-logo"><img src="assets/logo-bmkg.webp" alt="BMKG" width="44" height="20"></div>
+          <div class="glass-logo"><span class="tx-xs fw-bold" style="color:rgb(255 255 255 / .8)">Copernicus</span></div>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row gap-lg justify-content-center">
+        <a href="udara.html" class="btn-fire tx-base">Pantau Sekarang <i data-icon="chevron-right" data-size="18"></i></a>
+        <a href="titik-api.html" class="btn-glass tx-base"><i data-icon="satellite" data-size="18"></i> Peta Satelit</a>
+      </div>
+    </div>
+    <div class="scroll-hint animate-bounce"><i data-icon="arrow-down" data-size="22"></i></div>
+  </section>
+
+  <!-- ══ DIDUKUNG DATA DARI ══ -->
+  <section class="py-5 px-4 bgc-slate-50" style="border-top:1px solid var(--slate-100);border-bottom:1px solid var(--slate-100)">
+    <div class="reveal">
+      <p class="text-center tx-xs fw-bold tc-slate-400 upper-widest mb-4">Didukung data dari</p>
+      <div class="d-flex flex-wrap align-items-center justify-content-center" style="gap:2rem">
+        <a href="https://firms.modaps.eosdis.nasa.gov" target="_blank" rel="noopener noreferrer" class="src-link">
+          <div class="src-box"><img src="assets/logo-nasa.png" alt="NASA" width="80" height="32"></div>
+          <span class="tx-xs tc-slate-400 fw-medium">FIRMS VIIRS · 3 satelit</span></a>
+        <a href="https://bmkg.go.id" target="_blank" rel="noopener noreferrer" class="src-link">
+          <div class="src-box"><img src="assets/logo-bmkg.webp" alt="BMKG" width="72" height="32"></div>
+          <span class="tx-xs tc-slate-400 fw-medium">Referensi ISPU resmi</span></a>
+        <a href="https://atmosphere.copernicus.eu" target="_blank" rel="noopener noreferrer" class="src-link">
+          <div class="src-box"><div class="r-lg d-flex align-items-center justify-content-center" style="width:1.75rem;height:1.75rem;background:#003247"><span class="text-white fw-black" style="font-size:9px">EU</span></div><span class="fw-black tx-base" style="color:#003247">Copernicus</span></div>
+          <span class="tx-xs tc-slate-400 fw-medium">CAMS PM2.5 udara</span></a>
+        <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer" class="src-link">
+          <div class="src-box"><span class="fw-black tc-slate-700 tx-base">Open‑Meteo</span></div>
+          <span class="tx-xs tc-slate-400 fw-medium">Cuaca &amp; angin</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DALAM ANGKA ══ -->
+  <section class="l-sec bg-white">
+    <div class="container-app">
+      <p class="reveal eyebrow text-center tc-orange-500 mb-2">PyroAlert dalam Angka</p>
+      <h2 class="reveal l-h2 text-center" style="transition-delay:60ms">Satu platform.<br>Seluruh Indonesia terpantau.</h2>
+      <div class="row g-3 g-md-4">
+        <div class="col-6 col-md-3 reveal"><div class="stat-card"><p class="n tc-emerald-600"><span data-counter data-cities-count>65</span> kota</p><p class="tx-xs tc-slate-500 lh-relaxed">Kota dipantau dari Sabang sampai Merauke, real-time</p></div></div>
+        <div class="col-6 col-md-3 reveal" style="transition-delay:80ms"><div class="stat-card"><p class="n tc-orange-500"><span data-counter>3</span> satelit</p><p class="tx-xs tc-slate-500 lh-relaxed">Satelit NASA VIIRS memindai Indonesia setiap 12 jam</p></div></div>
+        <div class="col-6 col-md-3 reveal" style="transition-delay:160ms"><div class="stat-card"><p class="n tc-blue-600"><span data-counter data-schools-count>128</span> sekolah</p><p class="tx-xs tc-slate-500 lh-relaxed">Sekolah dengan rekomendasi status otomatis per jam</p></div></div>
+        <div class="col-6 col-md-3 reveal" style="transition-delay:240ms"><div class="stat-card"><p class="n tc-red-500"><span data-counter>10</span> menit</p><p class="tx-xs tc-slate-500 lh-relaxed">Interval pembaruan data udara dan cuaca dari CAMS</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MASALAH ══ -->
+  <section class="l-sec" style="background:linear-gradient(to bottom right,var(--orange-50),var(--red-50))">
+    <div class="mx-auto" style="max-width:56rem">
+      <p class="reveal from-left eyebrow tc-red-500">Masalah Nyata</p>
+      <h2 class="reveal l-h2 mb-4" style="transition-delay:60ms">Setiap September, pertanyaan yang<br>sama selalu muncul:</h2>
+      <div class="row g-3">
+        <div class="col-md-4 reveal from-left"><div class="q-card bc-orange-200"><i data-icon="users" data-size="22" class="tc-slate-300 mb-3"></i><p class="tx-base fw-bold tc-slate-800 mb-3 fst-italic lh-snug">"Apakah aman kirim anak ke sekolah hari ini?"</p><p class="tx-xs fw-semibold tc-slate-400 upper-wide">Orang tua &amp; wali murid</p></div></div>
+        <div class="col-md-4 reveal" style="transition-delay:100ms"><div class="q-card bc-blue-200"><i data-icon="school" data-size="22" class="tc-slate-300 mb-3"></i><p class="tx-base fw-bold tc-slate-800 mb-3 fst-italic lh-snug">"Data mana yang saya pakai untuk memutuskan meliburkan sekolah?"</p><p class="tx-xs fw-semibold tc-slate-400 upper-wide">Kepala Sekolah &amp; Dinas</p></div></div>
+        <div class="col-md-4 reveal from-right" style="transition-delay:200ms"><div class="q-card bc-red-200"><i data-icon="wind" data-size="22" class="tc-slate-300 mb-3"></i><p class="tx-base fw-bold tc-slate-800 mb-3 fst-italic lh-snug">"Dari arah mana asap datang dan seberapa cepat?"</p><p class="tx-xs fw-semibold tc-slate-400 upper-wide">Petugas posko &amp; relawan</p></div></div>
+      </div>
+      <p class="reveal text-center tc-slate-500 tx-base mt-5 mx-auto lh-relaxed" style="max-width:42rem;transition-delay:350ms">PyroAlert menyatukan data NASA, Copernicus, dan BMKG dalam satu tampilan yang bisa langsung diambil tindakan.</p>
+    </div>
+  </section>
+
+  <!-- ══ CARA KERJA ══ -->
+  <section class="l-sec bg-white">
+    <div class="mx-auto" style="max-width:56rem">
+      <p class="reveal eyebrow text-center tc-blue-600">Cara Kerja</p>
+      <h2 class="reveal l-h2 text-center" style="transition-delay:60ms">Dari satelit di angkasa<br>ke keputusan di tanganmu</h2>
+      <div class="reveal from-left">
+        <div class="step bc-blue-200 bgc-blue-50"><div class="num bgc-blue-600">01</div><div class="flex-1">
+          <div class="d-flex align-items-center gap-sm mb-1 flex-wrap"><i data-icon="satellite" data-size="14" class="tc-slate-500"></i><p class="fw-bold tc-slate-800 tx-sm">Satelit NASA pindai Indonesia setiap 12 jam</p><img class="ms-auto" src="assets/logo-nasa.png" alt="NASA" style="height:1rem;opacity:.8"></div>
+          <p class="tx-sm tc-slate-500 lh-relaxed">3 satelit VIIRS (SNPP, NOAA-20, NOAA-21) deteksi panas permukaan bumi. Data masuk ke server dalam 3 jam. Bukan perkiraan — ini titik panas yang terdeteksi langsung dari orbit.</p></div></div>
+        <div class="step-line"><div></div></div>
+      </div>
+      <div class="reveal from-right" style="transition-delay:80ms">
+        <div class="step bc-sky-200 bgc-sky-50"><div class="num bgc-sky-600">02</div><div class="flex-1">
+          <div class="d-flex align-items-center gap-sm mb-1 flex-wrap"><i data-icon="wind" data-size="14" class="tc-slate-500"></i><p class="fw-bold tc-slate-800 tx-sm">Copernicus CAMS hitung PM2.5 per jam</p><span class="ms-auto tx-xs fw-black tc-sky-600 bgc-sky-100 px-2 r-lg">Copernicus</span></div>
+          <p class="tx-sm tc-slate-500 lh-relaxed">Model atmosfer 40 km dari Eropa estimasi partikel halus di udara. Dikonversi ke ISPU sesuai Permen LHK P.14/2020. Diperbarui setiap jam.</p></div></div>
+        <div class="step-line"><div></div></div>
+      </div>
+      <div class="reveal from-left" style="transition-delay:160ms">
+        <div class="step bc-amber-200 bgc-amber-50"><div class="num bgc-amber-600">03</div><div class="flex-1">
+          <div class="d-flex align-items-center gap-sm mb-1 flex-wrap"><i data-icon="flame" data-size="14" class="tc-slate-500"></i><p class="fw-bold tc-slate-800 tx-sm">Engine otomatis hitung status sekolah &amp; arah asap</p><img class="ms-auto" src="assets/logo-bmkg.webp" alt="BMKG" style="height:1rem;opacity:.8"></div>
+          <p class="tx-sm tc-slate-500 lh-relaxed">Waspada (ISPU &gt;100 selama 1 jam), Hybrid (&gt;150, 3 jam), Daring Darurat (&gt;200, 2 jam). Plus simulasi asap berdasarkan arah angin saat ini.</p></div></div>
+        <div class="step-line"><div></div></div>
+      </div>
+      <div class="reveal from-right" style="transition-delay:240ms">
+        <div class="step bc-emerald-200 bgc-emerald-50"><div class="num bgc-emerald-600">04</div><div class="flex-1">
+          <div class="d-flex align-items-center gap-sm mb-1 flex-wrap"><i data-icon="shield-check" data-size="14" class="tc-slate-500"></i><p class="fw-bold tc-slate-800 tx-sm">Kepala Sekolah setujui — baru resmi</p></div>
+          <p class="tx-sm tc-slate-500 lh-relaxed">Mesin hanya rekomendasi. Status resmi berlaku setelah manusia setujui. Log audit hash-chain tidak bisa diubah. Kirim via WhatsApp 1 klik.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 4 TAB UTAMA ══ -->
+  <section class="l-sec bgc-slate-950">
+    <div class="container-app">
+      <p class="reveal eyebrow text-center tc-orange-400">4 Tab Utama</p>
+      <h2 class="reveal l-h2 text-center text-white" style="transition-delay:60ms">Satu app, semua yang kamu butuhkan</h2>
+      <div class="row g-3 g-md-4">
+        <div class="col-md-6 reveal from-left"><a href="udara.html" class="feat d-block" style="--sh:rgb(59 130 246 / .2)">
+          <div class="ic" style="background:linear-gradient(to bottom right,#2563eb,#0ea5e9)"><i data-icon="wind" data-size="22"></i></div>
+          <div class="d-flex align-items-center gap-sm mb-2"><p class="tx-base fw-black text-white">Tab Udara</p><span class="tag">CAMS</span></div>
+          <p class="tx-sm tc-slate-400 lh-relaxed">ISPU per jam + grafik 48 jam + tren harian. Pantau kualitas udara <span data-cities-count>65</span> kota di seluruh Indonesia.</p></a></div>
+        <div class="col-md-6 reveal from-right" style="transition-delay:80ms"><a href="sekolah.html" class="feat d-block">
+          <div class="ic" style="background:linear-gradient(to bottom right,#10b981,#14b8a6)"><i data-icon="school" data-size="22"></i></div>
+          <div class="d-flex align-items-center gap-sm mb-2"><p class="tx-base fw-black text-white">Tab Sekolah</p><span class="tag">128 sekolah</span></div>
+          <p class="tx-sm tc-slate-400 lh-relaxed">128 sekolah, rekomendasi otomatis, persetujuan Kepala Sekolah, log audit, QR poster, kirim WhatsApp.</p></a></div>
+        <div class="col-md-6 reveal from-left" style="transition-delay:160ms"><a href="titik-api.html" class="feat d-block">
+          <div class="ic" style="background:linear-gradient(to bottom right,#f97316,#ef4444)"><i data-icon="flame" data-size="22"></i></div>
+          <div class="d-flex align-items-center gap-sm mb-2"><p class="tx-base fw-black text-white">Tab Titik Api</p><span class="tag">NASA FIRMS</span></div>
+          <p class="tx-sm tc-slate-400 lh-relaxed">Peta titik api NASA real-time. Klaster, ranking ancaman, simulasi asap berdasarkan arah angin.</p></a></div>
+        <div class="col-md-6 reveal from-right" style="transition-delay:240ms"><a href="posko.html" class="feat d-block">
+          <div class="ic" style="background:linear-gradient(to bottom right,#8b5cf6,#a855f7)"><i data-icon="map-pin" data-size="22"></i></div>
+          <div class="d-flex align-items-center gap-sm mb-2"><p class="tx-base fw-black text-white">Tab Posko</p><span class="tag">OSM</span></div>
+          <p class="tx-sm tc-slate-400 lh-relaxed">Fasilitas kesehatan terdekat dari <span data-cities-count>65</span> kota. Stok APD real-time. Laporan warga + verifikasi foto EXIF.</p></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ATURAN ENGINE ══ -->
+  <section class="l-sec bg-white">
+    <div class="mx-auto" style="max-width:56rem">
+      <p class="reveal from-left eyebrow text-center tc-blue-600">Aturan Engine — Data Real-time</p>
+      <h2 class="reveal l-h2 text-center mb-3" style="transition-delay:60ms">Bagaimana status sekolah dihitung?</h2>
+      <p class="reveal text-center tc-slate-400 mb-5 mx-auto" style="max-width:36rem;transition-delay:120ms">Engine membaca ISPU per jam dari <span class="fw-semibold tc-slate-600">Open-Meteo CAMS real-time</span> dan menerapkan aturan ini secara otomatis setiap 10 menit.</p>
+      <div class="row g-3 g-md-4">
+        <div class="col-md-6 reveal"><div class="rule bc-emerald-200 bgc-emerald-50"><span class="d-inline-block bgc-emerald-500 text-white tx-xs fw-black px-3 py-1 r-full mb-3">Normal</span><p class="tx-sm fw-semibold tc-slate-800 mb-1">Aturan: <span class="fw-normal tc-slate-600">ISPU ≤ 100 selama 3 jam berturut-turut setelah kondisi berbahaya, atau belum ada peringatan.</span></p><p class="tx-xs tc-slate-500 fst-italic">Udara bersih. Sekolah tatap muka seperti biasa.</p></div></div>
+        <div class="col-md-6 reveal" style="transition-delay:80ms"><div class="rule bc-blue-200 bgc-blue-50"><span class="d-inline-block bgc-blue-500 text-white tx-xs fw-black px-3 py-1 r-full mb-3">Waspada</span><p class="tx-sm fw-semibold tc-slate-800 mb-1">Aturan: <span class="fw-normal tc-slate-600">ISPU &gt; 100 selama minimal 1 jam. Mesin langsung meng-update status.</span></p><p class="tx-xs tc-slate-500 fst-italic">Kurangi olahraga outdoor. Batasi kegiatan upacara.</p></div></div>
+        <div class="col-md-6 reveal" style="transition-delay:160ms"><div class="rule bc-amber-200 bgc-amber-50"><span class="d-inline-block bgc-amber-500 text-white tx-xs fw-black px-3 py-1 r-full mb-3">Hybrid</span><p class="tx-sm fw-semibold tc-slate-800 mb-1">Aturan: <span class="fw-normal tc-slate-600">ISPU &gt; 150 selama 3 jam berturut-turut.</span></p><p class="tx-xs tc-slate-500 fst-italic">Sebagian siswa belajar dari rumah, sebagian tatap muka terbatas.</p></div></div>
+        <div class="col-md-6 reveal" style="transition-delay:240ms"><div class="rule bc-red-200 bgc-red-50"><span class="d-inline-block bgc-red-600 text-white tx-xs fw-black px-3 py-1 r-full mb-3">Daring Darurat</span><p class="tx-sm fw-semibold tc-slate-800 mb-1">Aturan: <span class="fw-normal tc-slate-600">ISPU &gt; 200 selama 2 jam berturut-turut. Status paling kritis.</span></p><p class="tx-xs tc-slate-500 fst-italic">Seluruh kegiatan tatap muka dihentikan. Belajar dari rumah penuh.</p></div></div>
+      </div>
+      <div class="reveal mt-4 r-2xl bgc-slate-50 bd bc-slate-200 p-3 text-center" style="transition-delay:360ms">
+        <p class="tx-xs tc-slate-500">Setelah mesin memberi rekomendasi, <strong class="tc-slate-700">Kepala Sekolah/Dinas harus menyetujui</strong> sebelum status berlaku resmi. Mesin hanya alat bantu — manusia yang memutuskan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ JUJUR TENTANG BATASAN ══ -->
+  <section class="l-sec bgc-amber-50" style="border-top:1px solid var(--amber-100);border-bottom:1px solid var(--amber-100)">
+    <div class="mx-auto" style="max-width:56rem">
+      <p class="reveal eyebrow text-center tc-amber-600">Jujur Tentang Batasan</p>
+      <h2 class="reveal l-h2 text-center mb-4" style="font-size:1.75rem;transition-delay:60ms">Yang perlu kamu tahu sebelum pakai</h2>
+      <div class="row g-3">
+        <div class="col-md-6 reveal"><div class="limit"><div class="d-flex align-items-center gap-sm mb-2"><i data-icon="circle-check-big" data-size="15" class="tc-amber-400"></i><p class="fw-bold tc-slate-800">CAMS ≠ alat ukur langsung</p></div><p class="tx-sm tc-slate-500 lh-relaxed ps-4">Model atmosfer 40 km per piksel. Nilainya estimasi, bukan stasiun ISPU resmi. Selisih bisa 20–40% dari kondisi aktual.</p></div></div>
+        <div class="col-md-6 reveal" style="transition-delay:70ms"><div class="limit"><div class="d-flex align-items-center gap-sm mb-2"><i data-icon="circle-check-big" data-size="15" class="tc-amber-400"></i><p class="fw-bold tc-slate-800">Titik panas ≠ kebakaran terkonfirmasi</p></div><p class="tx-sm tc-slate-500 lh-relaxed ps-4">Satelit deteksi panas permukaan. Bisa berupa aspal panas, pabrik, atau gambut membara di bawah tanah.</p></div></div>
+        <div class="col-md-6 reveal" style="transition-delay:140ms"><div class="limit"><div class="d-flex align-items-center gap-sm mb-2"><i data-icon="circle-check-big" data-size="15" class="tc-amber-400"></i><p class="fw-bold tc-slate-800">Simulasi asap sangat sederhana</p></div><p class="tx-sm tc-slate-500 lh-relaxed ps-4">Hanya pakai arah angin satu titik, bukan model dispersi seperti BMKG/BNPB. Anggap sebagai indikasi arah.</p></div></div>
+        <div class="col-md-6 reveal" style="transition-delay:210ms"><div class="limit"><div class="d-flex align-items-center gap-sm mb-2"><i data-icon="circle-check-big" data-size="15" class="tc-amber-400"></i><p class="fw-bold tc-slate-800">Bukan pengganti informasi resmi</p></div><p class="tx-sm tc-slate-500 lh-relaxed ps-4">Selalu cek BMKG dan BNPB untuk keputusan darurat. PyroAlert adalah alat bantu, bukan autoritas resmi.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ AJAKAN ══ -->
+  <section class="py-5 px-4 bgc-slate-950 text-center" style="padding-top:6rem!important;padding-bottom:6rem!important">
+    <div class="reveal">
+      <div class="d-flex align-items-center justify-content-center gap-lg mb-5">
+        <img src="assets/logo-nasa.png" alt="NASA" style="height:21px;opacity:.5;filter:brightness(2)">
+        <span class="tc-slate-700">·</span>
+        <img src="assets/logo-bmkg.webp" alt="BMKG" style="height:21px;opacity:.5;filter:brightness(2)">
+        <span class="tc-slate-700">·</span>
+        <span class="tx-xs fw-bold upper-widest" style="color:rgb(255 255 255 / .3)">Copernicus CAMS</span>
+      </div>
+      <h2 class="fw-black text-white mb-3" style="font-size:clamp(1.875rem,5vw,3rem)">Gratis. Real-time.<br><span class="tc-orange-400">Mulai sekarang.</span></h2>
+      <p class="tc-slate-400 mb-5 mx-auto" style="max-width:28rem">Tidak perlu daftar akun. Tidak perlu install apapun. Buka dan langsung pantau.</p>
+      <a href="udara.html" class="btn-fire tx-lg fw-black" style="padding:1.25rem 2.5rem">Pantau Kondisi Udara Sekarang <i data-icon="chevron-right" data-size="22"></i></a>
+      <p class="tc-slate-600 tx-xs mt-4 d-flex align-items-center justify-content-center gap-sm"><i data-icon="clock" data-size="12"></i> Data diperbarui setiap 10–15 menit</p>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="l-footer">
+    <div class="d-flex align-items-center justify-content-center gap-lg mb-3">
+      <img src="assets/logo-nasa.png" alt="NASA" class="logo-dim">
+      <img src="assets/logo-bmkg.webp" alt="BMKG" class="logo-dim">
+    </div>
+    <p class="mb-1"><strong class="tc-slate-400">PyroAlert Karhutla '26</strong> —
+      Data: <a href="https://open-meteo.com">Open-Meteo CAMS (CC BY 4.0)</a> · <a href="https://firms.modaps.eosdis.nasa.gov">NASA FIRMS</a> · <a href="https://openstreetmap.org">OpenStreetMap (ODbL)</a></p>
+    <p class="mb-3">Bukan pengganti informasi resmi BMKG / BNPB / Dinas Kesehatan. · <a href="about.html">Tentang</a></p>
+    <div class="d-flex align-items-center justify-content-center gap-sm pt-3" style="border-top:1px solid rgb(30 41 59 / .6)">
+      <div class="r-full d-flex align-items-center justify-content-center text-white" style="width:1.5rem;height:1.5rem;background:linear-gradient(to bottom right,var(--orange-500),var(--red-600))"><i data-icon="flame" data-size="11"></i></div>
+      <p class="tc-slate-500 tx-xs">Dibuat oleh <a href="https://instagram.com/avlfarizii" target="_blank" rel="noopener noreferrer" class="tc-slate-300 fw-semibold">Muhammad Salman Al Farisi</a> · <a href="https://instagram.com/avlfarizii" target="_blank" rel="noopener noreferrer" class="tc-orange-500 fw-bold">@avlfarizii</a></p>
+    </div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tentang PyroAlert — Karhutla '26</title>
+  <meta name="description" content="Cara kerja, sumber data, dan keterbatasan PyroAlert.">
+  <meta name="theme-color" content="#18181b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon-192.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/palette.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <main class="mx-auto px-3 pt-3 d-flex flex-column animate-rise" style="max-width:42rem;padding-bottom:6rem;gap:1.25rem">
+
+    <a href="udara.html" class="tx-sm tc-slate-500 d-inline-flex align-items-center gap-1 align-self-start"><i data-icon="chevron-right" data-size="14" style="transform:rotate(180deg)"></i> Kembali ke aplikasi</a>
+
+    <!-- Hero -->
+    <section class="about-hero">
+      <div class="orb1"></div><div class="orb2"></div>
+      <div class="position-relative" style="z-index:1">
+        <div class="d-flex align-items-center gap-md mb-3">
+          <div class="r-2xl d-flex align-items-center justify-content-center sh-lg" style="width:2.5rem;height:2.5rem;background:linear-gradient(to bottom right,var(--orange-500),var(--red-600))"><i data-icon="flame" data-size="18"></i></div>
+          <div><p class="fw-black tx-lg lh-tight">Pyro<span class="tc-orange-400">Alert</span></p><p class="tx-xs" style="color:rgb(255 255 255 / .5)">Karhutla '26</p></div>
+        </div>
+        <h1 class="tx-2xl fw-black mb-2 lh-tight">Sistem Peringatan Dini<br>Kebakaran Hutan Indonesia</h1>
+        <p class="tx-sm lh-relaxed" style="color:rgb(255 255 255 / .7)">Menyatukan data satelit NASA, model udara Copernicus, dan cuaca real-time menjadi satu keputusan yang bisa langsung diambil tindakan — oleh orang tua, kepala sekolah, dan petugas posko.</p>
+        <div class="d-flex gap-sm mt-3 flex-wrap">
+          <span class="pill-badge" style="background:#f97316">Real-time</span>
+          <span class="pill-badge" style="background:#3b82f6"><span data-cities-count>65</span> Kota</span>
+          <span class="pill-badge" style="background:#22c55e">Gratis</span>
+          <span class="pill-badge" style="background:#8b5cf6">Open Data</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Masalah -->
+    <section class="about-sec bd bc-red-100" style="background:linear-gradient(to bottom right,var(--red-50),var(--orange-50))">
+      <div class="d-flex align-items-center gap-sm mb-3"><i data-icon="users" data-size="16" class="tc-red-500"></i><p class="tx-xs fw-bold upper-widest tc-red-500">Masalah yang Diselesaikan</p></div>
+      <p class="tc-slate-700 tx-sm lh-relaxed mb-3">Setiap musim kemarau, asap karhutla menutup langit Sumatera dan Kalimantan. Orang tua, kepala sekolah, dan petugas posko menghadapi pertanyaan yang sama tanpa data yang cukup untuk menjawabnya:</p>
+      <div class="d-flex flex-column gap-sm">
+        <div class="bg-white r-2xl px-3 py-2 bd bc-red-100"><p class="tx-sm tc-slate-700 fst-italic">“Apakah aman kirim anak ke sekolah hari ini?”</p><p class="tx-10 fw-bold tc-red-400 upper-wide mt-1">Orang tua</p></div>
+        <div class="bg-white r-2xl px-3 py-2 bd bc-red-100"><p class="tx-sm tc-slate-700 fst-italic">“Data mana yang saya pakai untuk meliburkan sekolah?”</p><p class="tx-10 fw-bold tc-red-400 upper-wide mt-1">Kepala Sekolah</p></div>
+        <div class="bg-white r-2xl px-3 py-2 bd bc-red-100"><p class="tx-sm tc-slate-700 fst-italic">“Dari arah mana asap datang dan seberapa cepat?”</p><p class="tx-10 fw-bold tc-red-400 upper-wide mt-1">Petugas Posko</p></div>
+      </div>
+    </section>
+
+    <!-- Cara kerja -->
+    <section class="about-sec bg-white bd sh-sm">
+      <div class="d-flex align-items-center gap-sm mb-3"><i data-icon="book-open" data-size="16" class="tc-blue-500"></i><p class="tx-xs fw-bold upper-widest tc-blue-500">Cara Kerja</p></div>
+      <ol class="d-flex flex-column gap-md p-0 m-0" style="list-style:none">
+        <li class="d-flex gap-md p-3 r-2xl bgc-slate-50 bd"><div class="r-xl bgc-blue-600 text-white d-flex align-items-center justify-content-center tx-xs fw-black flex-shrink-0" style="width:2rem;height:2rem">01</div><div><p class="tx-sm fw-bold tc-slate-800 d-flex align-items-center gap-xs"><i data-icon="satellite" data-size="13" class="tc-slate-400"></i> Satelit NASA pindai Indonesia tiap 12 jam</p><p class="tx-xs tc-slate-500 mt-1 lh-relaxed">3 satelit VIIRS mendeteksi panas permukaan bumi secara real-time. Data masuk ke server dalam 3 jam.</p></div></li>
+        <li class="d-flex gap-md p-3 r-2xl bgc-slate-50 bd"><div class="r-xl bgc-sky-500 text-white d-flex align-items-center justify-content-center tx-xs fw-black flex-shrink-0" style="width:2rem;height:2rem">02</div><div><p class="tx-sm fw-bold tc-slate-800 d-flex align-items-center gap-xs"><i data-icon="wind" data-size="13" class="tc-slate-400"></i> Copernicus CAMS hitung PM2.5 per jam</p><p class="tx-xs tc-slate-500 mt-1 lh-relaxed">Model atmosfer 40 km estimasi partikel halus. Dikonversi ke ISPU sesuai Permen LHK P.14/2020.</p></div></li>
+        <li class="d-flex gap-md p-3 r-2xl bgc-slate-50 bd"><div class="r-xl bgc-amber-500 text-white d-flex align-items-center justify-content-center tx-xs fw-black flex-shrink-0" style="width:2rem;height:2rem">03</div><div><p class="tx-sm fw-bold tc-slate-800 d-flex align-items-center gap-xs"><i data-icon="flame" data-size="13" class="tc-slate-400"></i> Engine hitung status sekolah + arah asap</p><p class="tx-xs tc-slate-500 mt-1 lh-relaxed">Waspada (&gt;100, 1j), Hybrid (&gt;150, 3j), Daring Darurat (&gt;200, 2j). Simulasi asap dari angin real-time.</p></div></li>
+        <li class="d-flex gap-md p-3 r-2xl bgc-slate-50 bd"><div class="r-xl bgc-emerald-600 text-white d-flex align-items-center justify-content-center tx-xs fw-black flex-shrink-0" style="width:2rem;height:2rem">04</div><div><p class="tx-sm fw-bold tc-slate-800 d-flex align-items-center gap-xs"><i data-icon="shield-check" data-size="13" class="tc-slate-400"></i> Manusia setujui — baru resmi berlaku</p><p class="tx-xs tc-slate-500 mt-1 lh-relaxed">Mesin hanya rekomendasi. Log audit hash-chain tidak bisa diubah. Status dikirim via WhatsApp 1 klik.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- Sumber data -->
+    <section class="about-sec bgc-slate-950 text-white">
+      <div class="d-flex align-items-center gap-sm mb-3"><i data-icon="database" data-size="16" class="tc-orange-400"></i><p class="tx-xs fw-bold upper-widest tc-orange-400">Sumber Data</p></div>
+      <div class="d-flex flex-column gap-md">
+        <a class="src-row" href="https://firms.modaps.eosdis.nasa.gov" target="_blank" rel="noopener noreferrer"><img src="assets/logo-nasa.png" alt="NASA FIRMS" style="height:1.5rem;width:auto;opacity:.8;filter:brightness(2)" class="flex-shrink-0"><div class="min-w-0"><p class="tx-sm fw-semibold">NASA FIRMS VIIRS</p><p class="tx-xs text-truncate" style="color:rgb(255 255 255 / .5)">Titik api real-time dari 3 satelit (SNPP, NOAA-20, NOAA-21). Gratis, publik.</p></div></a>
+        <a class="src-row" href="https://open-meteo.com" target="_blank" rel="noopener noreferrer"><div class="d-flex align-items-center justify-content-center flex-shrink-0" style="width:2.5rem;height:1.5rem"><span class="tx-10 fw-black upper-wide" style="color:rgb(255 255 255 / .6)">OPE</span></div><div class="min-w-0"><p class="tx-sm fw-semibold">Open-Meteo CAMS</p><p class="tx-xs text-truncate" style="color:rgb(255 255 255 / .5)">PM2.5 per jam dari model atmosfer Copernicus. CC BY 4.0.</p></div></a>
+        <a class="src-row" href="https://bmkg.go.id" target="_blank" rel="noopener noreferrer"><img src="assets/logo-bmkg.webp" alt="BMKG" style="height:1.5rem;width:auto;opacity:.8;filter:brightness(2)" class="flex-shrink-0"><div class="min-w-0"><p class="tx-sm fw-semibold">BMKG</p><p class="tx-xs text-truncate" style="color:rgb(255 255 255 / .5)">Referensi ambang ISPU resmi Indonesia (Permen LHK P.14/2020).</p></div></a>
+        <a class="src-row" href="https://openstreetmap.org" target="_blank" rel="noopener noreferrer"><div class="d-flex align-items-center justify-content-center flex-shrink-0" style="width:2.5rem;height:1.5rem"><span class="tx-10 fw-black upper-wide" style="color:rgb(255 255 255 / .6)">OPE</span></div><div class="min-w-0"><p class="tx-sm fw-semibold">OpenStreetMap</p><p class="tx-xs text-truncate" style="color:rgb(255 255 255 / .5)">Data fasilitas kesehatan (rumah sakit, puskesmas). ODbL license.</p></div></a>
+      </div>
+    </section>
+
+    <!-- Keterbatasan -->
+    <section class="about-sec bgc-amber-50 bd bc-amber-200">
+      <div class="d-flex align-items-center gap-sm mb-3"><i data-icon="triangle-alert" data-size="16" class="tc-amber-500"></i><p class="tx-xs fw-bold upper-widest tc-amber-500">Keterbatasan Penting</p></div>
+      <div class="d-flex flex-column gap-sm">
+        <div class="d-flex gap-md align-items-start bg-white r-2xl px-3 py-2 bd bc-amber-100"><span class="dot bgc-amber-400 mt-2" style="width:6px;height:6px"></span><div><p class="tx-sm fw-semibold tc-slate-800">CAMS bukan alat ukur langsung</p><p class="tx-xs tc-slate-500 mt-1">Model 40 km/piksel. Selisih bisa 20–40% dari stasiun ISPU resmi di lapangan.</p></div></div>
+        <div class="d-flex gap-md align-items-start bg-white r-2xl px-3 py-2 bd bc-amber-100"><span class="dot bgc-amber-400 mt-2" style="width:6px;height:6px"></span><div><p class="tx-sm fw-semibold tc-slate-800">Hotspot bukan kebakaran pasti</p><p class="tx-xs tc-slate-500 mt-1">Bisa aspal panas, pabrik, atau gambut membara di bawah tanah.</p></div></div>
+        <div class="d-flex gap-md align-items-start bg-white r-2xl px-3 py-2 bd bc-amber-100"><span class="dot bgc-amber-400 mt-2" style="width:6px;height:6px"></span><div><p class="tx-sm fw-semibold tc-slate-800">Simulasi asap sangat sederhana</p><p class="tx-xs tc-slate-500 mt-1">Pakai 1 titik angin, bukan model dispersi BMKG/BNPB. Hanya indikasi arah.</p></div></div>
+        <div class="d-flex gap-md align-items-start bg-white r-2xl px-3 py-2 bd bc-amber-100"><span class="dot bgc-amber-400 mt-2" style="width:6px;height:6px"></span><div><p class="tx-sm fw-semibold tc-slate-800">Bukan pengganti informasi resmi</p><p class="tx-xs tc-slate-500 mt-1">Selalu cek BMKG dan BNPB untuk keputusan darurat. PyroAlert hanyalah alat bantu.</p></div></div>
+      </div>
+    </section>
+
+    <p class="text-center py-2 tx-xs tc-slate-400">PyroAlert Karhutla '26 — dibuat oleh
+      <a href="https://instagram.com/avlfarizii" target="_blank" rel="noopener noreferrer" class="tc-slate-600 fw-semibold">Muhammad Salman Al Farisi</a> ·
+      <a href="https://instagram.com/avlfarizii" target="_blank" rel="noopener noreferrer" class="tc-orange-500 fw-bold">@avlfarizii</a></p>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    PA.hydrateIcons();
+    document.querySelectorAll("[data-cities-count]").forEach((el) => { el.textContent = PA.CITIES.length; });
+  </script>
+</body>
+</html>
