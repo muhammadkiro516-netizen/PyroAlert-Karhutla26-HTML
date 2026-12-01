@@ -73,8 +73,9 @@
     if (!filtered.length) { el.innerHTML = PA.emptyState("Tidak ada fasilitas untuk filter ini.", "🏥"); return; }
     const env = facState.envelope;
     el.innerHTML = `
-      ${env && env.demo ? `<p class="tx-xs tc-amber-700 bgc-amber-50 bd bc-amber-200 r-xl px-3 py-2">Overpass (OpenStreetMap) sedang tidak tersedia — menampilkan data seed. ${PA.demoChip()}</p>` : ""}
-      <p class="tx-xs tc-slate-400">${filtered.length} fasilitas · ${esc(env ? env.source : "")}</p>
+      ${env && env.pending ? `<p class="tx-xs tc-blue-700 bgc-blue-50 bd bc-blue-200 r-xl px-3 py-2 animate-pulse">Memuat fasilitas dari OpenStreetMap… sementara menampilkan data seed.</p>`
+        : env && env.demo ? `<p class="tx-xs tc-amber-700 bgc-amber-50 bd bc-amber-200 r-xl px-3 py-2">Overpass (OpenStreetMap) sedang tidak tersedia — menampilkan data seed. ${PA.demoChip()} <button class="link-btn tc-amber-700 fw-semibold link-dotted" data-retry-fac>Coba lagi</button></p>` : ""}
+      <p class="tx-xs tc-slate-400">${filtered.length} fasilitas · ${esc(env ? (env.pending ? "Data seed" : env.source) : "")}</p>
       ${filtered.slice(0, ui.shown).map(facilityCard).join("")}
       ${ui.shown < filtered.length ? `<button class="btn-pa btn-outline r-2xl py-2 tc-slate-500" data-fmore>Muat lebih banyak (${filtered.length - ui.shown} tersisa)</button>` : ""}`;
   }

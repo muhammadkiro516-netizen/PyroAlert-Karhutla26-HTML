@@ -1,6 +1,6 @@
 // PyroAlert Karhutla '26 — Service Worker (versi HTML statis)
 // Cache-first untuk aset aplikasi; network-first untuk data API (fallback ke cache).
-const CACHE = "pyroalert-static-v1";
+const CACHE = "pyroalert-static-v2";
 const PRECACHE = [
   "./", "index.html", "udara.html", "sekolah.html", "titik-api.html", "posko.html", "about.html", "s.html",
   "css/palette.css", "css/app.css", "css/landing.css",
@@ -8,7 +8,7 @@ const PRECACHE = [
   "js/pages/udara.js", "js/pages/sekolah.js", "js/pages/titik-api.js", "js/pages/posko.js", "js/pages/landing.js",
   "assets/logo-nasa.png", "assets/logo-bmkg.webp", "manifest.webmanifest",
 ];
-const API_HOSTS = ["air-quality-api.open-meteo.com", "api.open-meteo.com", "overpass-api.de", "firms.modaps.eosdis.nasa.gov"];
+const API_HOSTS = ["air-quality-api.open-meteo.com", "api.open-meteo.com", "overpass-api.de", "maps.mail.ru", "overpass.kumi.systems", "firms.modaps.eosdis.nasa.gov"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

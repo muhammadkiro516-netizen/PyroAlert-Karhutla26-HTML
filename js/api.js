@@ -381,9 +381,16 @@
 
   async function fetchOverpass(city) {
     const query = `[out:json][timeout:25];(nwr["amenity"~"^(hospital|clinic|doctors|pharmacy)$"](around:15000,${city.lat},${city.lon}););out center tags 200;`;
-    const raw = await fetchJson("https://overpass-api.de/api/interpreter", {
-      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(query),
-    }, 15000);
+    // Server Overpass publik sering sibuk → coba beberapa mirror secara berurutan.
+    const MIRRORS = [["https://overpass-api.de/api/interpreter", 10000], ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", 30000], ["https://overpass.kumi.systems/api/interpreter", 20000]];
+    let raw = null, lastErr = null;
+    for (const [url, timeout] of MIRRORS) {
+      try {
+        raw = await fetchJson(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(query) }, timeout);
+        if (raw && Array.isArray(raw.elements)) break;
+      } catch (e) { lastErr = e; raw = null; console.info(`[overpass] ${url} gagal: ${e.name === "AbortError" ? "timeout" : e.message}`); }
+    }
+    if (!raw) throw lastErr || new Error("Overpass tidak tersedia");
     return (raw.elements || []).filter((el) => (el.lat && el.lon) || el.center).map((el) => {
       const tags = el.tags || {};
       return {
@@ -408,8 +415,18 @@
     const orig = r.revalidate.bind(r);
     r.revalidate = function () {
       return orig().then(() => {
-        if (!r.state.envelope && r.state.error) r.emit({ envelope: mergeFacilities(city, [], Date.now(), false, true), error: null });
+        if (r.state.error && (!r.state.envelope || r.state.envelope.pending)) r.emit({ envelope: mergeFacilities(city, [], Date.now(), false, true), error: null });
       });
+    };
+    // Selama data OSM dimuat (bisa >15 dtk), tampilkan seed dulu agar halaman langsung berguna.
+    const origStart = r.start.bind(r);
+    r.start = function () {
+      origStart();
+      if (!r.state.envelope) {
+        const env = mergeFacilities(city, [], Date.now(), false, true);
+        env.pending = true;
+        r.state = { envelope: env, isLoading: true, error: null };
+      }
     };
     facilities[cityId] = r;
     return r;
