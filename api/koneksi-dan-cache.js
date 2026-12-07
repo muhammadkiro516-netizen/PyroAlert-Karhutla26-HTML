@@ -9,13 +9,16 @@
 
   /* ───────── penyimpanan lokal aman ───────── */
   const store = {
-    get(key, fallback) {
-      try { const raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); } catch (e) { return fallback; }
-    },
-    set(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* kuota penuh / mode privat */ }
-    },
-  };
+  get(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); } catch (e) { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* kuota penuh / mode privat */ }
+  },
+  remove(key) {
+    try { localStorage.removeItem(key); } catch (e) { /* mode privat */ }
+  },
+};
   PA.store = store;
 
   async function fetchJson(url, opts = {}, timeoutMs = 12000) {
